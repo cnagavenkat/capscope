@@ -1,0 +1,1241 @@
+{
+  "version": "1.0.0",
+  "total_detections": 186,
+  "binaries": 34,
+  "bsm_count": 32,
+  "signal_categories": 17,
+  "tiers": {
+    "BN": {
+      "count": 30,
+      "description": "Benign"
+    },
+    "SUS": {
+      "count": 64,
+      "description": "Suspicious"
+    },
+    "OOB": {
+      "count": 73,
+      "description": "OutOfBound"
+    },
+    "CAC": {
+      "count": 13,
+      "description": "ConfirmedAttackChain"
+    },
+    "CHAIN": {
+      "count": 6,
+      "description": "Chain-level"
+    }
+  },
+  "chain_detections": [
+    {
+      "id": "CHAIN-SIG",
+      "tier": "SUS",
+      "reason": "Invalid Authenticode signature"
+    },
+    {
+      "id": "CHAIN-SCRHOST",
+      "tier": "SUS",
+      "reason": "Launched by script host"
+    },
+    {
+      "id": "CHAIN-TAINT",
+      "tier": "SUS",
+      "reason": "Parent chain OutOfBound+"
+    },
+    {
+      "id": "CHAIN-DEPTH",
+      "tier": "SUS",
+      "reason": "LOLBin chain depth >= 3"
+    },
+    {
+      "id": "CHAIN-CONVERGE",
+      "tier": "OOB",
+      "reason": "Parent SUS + child SUS convergence"
+    },
+    {
+      "id": "CHAIN-PROPAGATE",
+      "tier": "N/A",
+      "reason": "OOB taint propagated to descendants"
+    }
+  ],
+  "binary_detections": [
+    {
+      "binary": "at.exe",
+      "attack_techniques": [
+        "T1053.002"
+      ],
+      "detections": [
+        {
+          "id": "AT-OOB1",
+          "tier": "OOB",
+          "reason": "LOLBin payload via deprecated scheduler"
+        },
+        {
+          "id": "AT-SUS1",
+          "tier": "SUS",
+          "reason": "Deprecated scheduler invocation (at.exe)"
+        }
+      ]
+    },
+    {
+      "binary": "bcdedit.exe",
+      "attack_techniques": [
+        "T1490"
+      ],
+      "detections": [
+        {
+          "id": "BC-OOB1",
+          "tier": "OOB",
+          "reason": "Boot recovery disabled (T1490)"
+        },
+        {
+          "id": "BC-OOB2",
+          "tier": "OOB",
+          "reason": "Boot policy set to ignore failures"
+        },
+        {
+          "id": "BC-SUS1",
+          "tier": "SUS",
+          "reason": "Safeboot manipulation"
+        },
+        {
+          "id": "BC-BN1",
+          "tier": "BN",
+          "reason": "Standard boot config query"
+        }
+      ]
+    },
+    {
+      "binary": "bitsadmin.exe",
+      "attack_techniques": [
+        "T1197",
+        "T1105"
+      ],
+      "detections": [
+        {
+          "id": "BA-OOB1",
+          "tier": "OOB",
+          "reason": "SetNotifyCmdLine \u2014 execution trigger"
+        },
+        {
+          "id": "BA-OOB2",
+          "tier": "OOB",
+          "reason": "Transfer + executable destination"
+        },
+        {
+          "id": "BA-SUS1",
+          "tier": "SUS",
+          "reason": "Transfer to staging"
+        },
+        {
+          "id": "BA-BN1",
+          "tier": "BN",
+          "reason": "Standard BITS operation"
+        }
+      ]
+    },
+    {
+      "binary": "certutil.exe",
+      "attack_techniques": [
+        "T1105",
+        "T1140",
+        "T1564.004"
+      ],
+      "detections": [
+        {
+          "id": "C-CAC1",
+          "tier": "CAC",
+          "reason": "Download/decode + child execution"
+        },
+        {
+          "id": "C-OOB1",
+          "tier": "OOB",
+          "reason": "Executable file output from certutil"
+        },
+        {
+          "id": "C-OOB2",
+          "tier": "OOB",
+          "reason": "Alternate data stream write from certutil"
+        },
+        {
+          "id": "C-OOB3",
+          "tier": "OOB",
+          "reason": "Child process spawned from certutil (T1059)"
+        },
+        {
+          "id": "C-OOB4",
+          "tier": "OOB",
+          "reason": "URL argument with non-certificate file output"
+        },
+        {
+          "id": "C-OOB5",
+          "tier": "OOB",
+          "reason": "Staging path write with non-certificate extension"
+        },
+        {
+          "id": "C-OOB6",
+          "tier": "OOB",
+          "reason": "Staging path write with large file (>100KB)"
+        },
+        {
+          "id": "C-OOB7",
+          "tier": "OOB",
+          "reason": "Non-PKI port (RFC 6960)"
+        },
+        {
+          "id": "C-SUS1",
+          "tier": "SUS",
+          "reason": "URL in command arguments"
+        },
+        {
+          "id": "C-SUS2",
+          "tier": "SUS",
+          "reason": "Write to staging path"
+        },
+        {
+          "id": "C-SUS3",
+          "tier": "SUS",
+          "reason": "Non-certificate extension"
+        },
+        {
+          "id": "C-SUS4",
+          "tier": "SUS",
+          "reason": "File output exceeds 100KB"
+        },
+        {
+          "id": "C-SUS5",
+          "tier": "SUS",
+          "reason": "External network"
+        },
+        {
+          "id": "C-BN1",
+          "tier": "BN",
+          "reason": "Within cert management envelope"
+        }
+      ]
+    },
+    {
+      "binary": "cmd.exe",
+      "attack_techniques": [
+        "T1059.003"
+      ],
+      "detections": [
+        {
+          "id": "CMD-CAC1",
+          "tier": "CAC",
+          "reason": "Batch execution chain with executable payload"
+        },
+        {
+          "id": "CMD-OOB1",
+          "tier": "OOB",
+          "reason": "URL in command with LOLBin child invocation"
+        },
+        {
+          "id": "CMD-OOB2",
+          "tier": "OOB",
+          "reason": "LOLBin nesting with behavioral convergence"
+        },
+        {
+          "id": "CMD-SUS1",
+          "tier": "SUS",
+          "reason": "Multiple LOLBin children"
+        },
+        {
+          "id": "CMD-SUS2",
+          "tier": "SUS",
+          "reason": "Batch execution from staging path"
+        },
+        {
+          "id": "CMD-SUS3",
+          "tier": "SUS",
+          "reason": "cmd /c invokes LOLBin"
+        },
+        {
+          "id": "CMD-SUS4",
+          "tier": "SUS",
+          "reason": "URL in cmd payload"
+        },
+        {
+          "id": "CMD-BN1",
+          "tier": "BN",
+          "reason": "Standard command interpreter"
+        }
+      ]
+    },
+    {
+      "binary": "cmstp.exe",
+      "attack_techniques": [
+        "T1218.003"
+      ],
+      "detections": [
+        {
+          "id": "CM-OOB1",
+          "tier": "OOB",
+          "reason": "UAC bypass /s /au"
+        },
+        {
+          "id": "CM-SUS1",
+          "tier": "SUS",
+          "reason": "Connection Manager profile installation (cmstp.exe)"
+        }
+      ]
+    },
+    {
+      "binary": "control.exe",
+      "attack_techniques": [
+        "T1218.002"
+      ],
+      "detections": [
+        {
+          "id": "CTL-OOB1",
+          "tier": "OOB",
+          "reason": "User-path CPL + LOLBin child"
+        },
+        {
+          "id": "CTL-SUS1",
+          "tier": "SUS",
+          "reason": "CPL from user-writable path"
+        },
+        {
+          "id": "CTL-SUS2",
+          "tier": "SUS",
+          "reason": "Non-explorer parent"
+        },
+        {
+          "id": "CTL-SUS3",
+          "tier": "SUS",
+          "reason": "Non-rundll32 LOLBin child from Control Panel"
+        },
+        {
+          "id": "CTL-BN1",
+          "tier": "BN",
+          "reason": "Standard Control Panel"
+        }
+      ]
+    },
+    {
+      "binary": "csc.exe",
+      "attack_techniques": [
+        "T1127.001"
+      ],
+      "detections": [
+        {
+          "id": "CSC-OOB1",
+          "tier": "OOB",
+          "reason": "Non-build parent + exec output"
+        },
+        {
+          "id": "CSC-SUS1",
+          "tier": "SUS",
+          "reason": "CSC from non-build parent"
+        },
+        {
+          "id": "CSC-BN1",
+          "tier": "BN",
+          "reason": "Standard compilation"
+        }
+      ]
+    },
+    {
+      "binary": "cscript.exe",
+      "attack_techniques": [
+        "T1059.005",
+        "T1059.007"
+      ],
+      "detections": [
+        {
+          "id": "CS-OOB1",
+          "tier": "OOB",
+          "reason": "Staging script + LOLBin child"
+        },
+        {
+          "id": "CS-SUS1",
+          "tier": "SUS",
+          "reason": "Script from staging"
+        },
+        {
+          "id": "CS-SUS2",
+          "tier": "SUS",
+          "reason": "LOLBin child"
+        },
+        {
+          "id": "CS-BN1",
+          "tier": "BN",
+          "reason": "Standard console script"
+        }
+      ]
+    },
+    {
+      "binary": "diskshadow.exe",
+      "attack_techniques": [
+        "T1218",
+        "T1003.003"
+      ],
+      "detections": [
+        {
+          "id": "DS-CAC1",
+          "tier": "CAC",
+          "reason": "Shadow copy exposure with credential file access"
+        },
+        {
+          "id": "DS-OOB1",
+          "tier": "OOB",
+          "reason": "Script mode with exec directive"
+        },
+        {
+          "id": "DS-OOB2",
+          "tier": "OOB",
+          "reason": "Script mode with expose directive"
+        },
+        {
+          "id": "DS-OOB3",
+          "tier": "OOB",
+          "reason": "Script mode \u2014 non-interactive execution"
+        },
+        {
+          "id": "DS-BN1",
+          "tier": "BN",
+          "reason": "Standard diskshadow"
+        }
+      ]
+    },
+    {
+      "binary": "esentutl.exe",
+      "attack_techniques": [
+        "T1003.003",
+        "T1564.004"
+      ],
+      "detections": [
+        {
+          "id": "ESE-OOB1",
+          "tier": "OOB",
+          "reason": "Credential file extraction"
+        },
+        {
+          "id": "ESE-OOB2",
+          "tier": "OOB",
+          "reason": "ADS copy manipulation"
+        },
+        {
+          "id": "ESE-BN1",
+          "tier": "BN",
+          "reason": "Standard ESE operation"
+        }
+      ]
+    },
+    {
+      "binary": "eventvwr.exe",
+      "attack_techniques": [
+        "T1548.002"
+      ],
+      "detections": [
+        {
+          "id": "EV-CAC1",
+          "tier": "CAC",
+          "reason": "Registry hijack with non-MMC child execution (T1548.002)"
+        },
+        {
+          "id": "EV-OOB1",
+          "tier": "OOB",
+          "reason": "mscfile registry hijacked"
+        },
+        {
+          "id": "EV-SUS1",
+          "tier": "SUS",
+          "reason": "Non-mmc child"
+        },
+        {
+          "id": "EV-BN1",
+          "tier": "BN",
+          "reason": "Standard Event Viewer"
+        }
+      ]
+    },
+    {
+      "binary": "forfiles.exe",
+      "attack_techniques": [
+        "T1202"
+      ],
+      "detections": [
+        {
+          "id": "FF-OOB1",
+          "tier": "OOB",
+          "reason": "ADS proxy execution"
+        },
+        {
+          "id": "FF-OOB2",
+          "tier": "OOB",
+          "reason": "LOLBin proxy executing chain"
+        },
+        {
+          "id": "FF-SUS1",
+          "tier": "SUS",
+          "reason": "Indirect LOLBin via /c"
+        },
+        {
+          "id": "FF-SUS2",
+          "tier": "SUS",
+          "reason": "LOLBin child"
+        },
+        {
+          "id": "FF-BN1",
+          "tier": "BN",
+          "reason": "Standard file management"
+        }
+      ]
+    },
+    {
+      "binary": "installutil.exe",
+      "attack_techniques": [
+        "T1218.004"
+      ],
+      "detections": [
+        {
+          "id": "IU-OOB1",
+          "tier": "OOB",
+          "reason": "Staging assembly from non-build parent"
+        },
+        {
+          "id": "IU-SUS1",
+          "tier": "SUS",
+          "reason": "Non-deployment parent"
+        },
+        {
+          "id": "IU-BN1",
+          "tier": "BN",
+          "reason": "Standard .NET installation"
+        }
+      ]
+    },
+    {
+      "binary": "msbuild.exe",
+      "attack_techniques": [
+        "T1127.001"
+      ],
+      "detections": [
+        {
+          "id": "MSB-OOB1",
+          "tier": "OOB",
+          "reason": "Build executing chain \u2014 inline task"
+        },
+        {
+          "id": "MSB-OOB2",
+          "tier": "OOB",
+          "reason": "Untrusted parent with staging project"
+        },
+        {
+          "id": "MSB-SUS1",
+          "tier": "SUS",
+          "reason": "MSBuild from non-dev parent"
+        },
+        {
+          "id": "MSB-BN1",
+          "tier": "BN",
+          "reason": "Standard build"
+        }
+      ]
+    },
+    {
+      "binary": "mshta.exe",
+      "attack_techniques": [
+        "T1218.005"
+      ],
+      "detections": [
+        {
+          "id": "M-CAC1",
+          "tier": "CAC",
+          "reason": "HTA multi-stage execution chain"
+        },
+        {
+          "id": "M-OOB1",
+          "tier": "OOB",
+          "reason": "Remote URL HTA execution"
+        },
+        {
+          "id": "M-OOB2",
+          "tier": "OOB",
+          "reason": "ADS-hosted HTA"
+        },
+        {
+          "id": "M-OOB3",
+          "tier": "OOB",
+          "reason": "Inline script + LOLBin child"
+        },
+        {
+          "id": "M-OOB4",
+          "tier": "OOB",
+          "reason": "No-argument invocation with LOLBin child spawn"
+        },
+        {
+          "id": "M-SUS1",
+          "tier": "SUS",
+          "reason": "Inline script protocol"
+        },
+        {
+          "id": "M-SUS2",
+          "tier": "SUS",
+          "reason": "No-argument invocation \u2014 COM activation pattern"
+        },
+        {
+          "id": "M-SUS3",
+          "tier": "SUS",
+          "reason": "LOLBin child from HTA"
+        },
+        {
+          "id": "M-BN1",
+          "tier": "BN",
+          "reason": "Local HTA within envelope"
+        }
+      ]
+    },
+    {
+      "binary": "msiexec.exe",
+      "attack_techniques": [
+        "T1218.007",
+        "T1105"
+      ],
+      "detections": [
+        {
+          "id": "MSI-BN1",
+          "tier": "BN",
+          "reason": "MSI service/worker process"
+        },
+        {
+          "id": "MSI-CAC1",
+          "tier": "CAC",
+          "reason": "MSI payload delivery with behavioral convergence"
+        },
+        {
+          "id": "MSI-OOB1",
+          "tier": "OOB",
+          "reason": "Remote MSI install"
+        },
+        {
+          "id": "MSI-SUS1",
+          "tier": "SUS",
+          "reason": "DLL registration proxy /y|/z"
+        },
+        {
+          "id": "MSI-SUS2",
+          "tier": "SUS",
+          "reason": "Executable output from MSI"
+        },
+        {
+          "id": "MSI-BN2",
+          "tier": "BN",
+          "reason": "Standard MSI operation"
+        }
+      ]
+    },
+    {
+      "binary": "net.exe",
+      "attack_techniques": [
+        "T1136.001",
+        "T1489"
+      ],
+      "detections": [
+        {
+          "id": "NET-CAC1",
+          "tier": "CAC",
+          "reason": "User creation with administrator group modification"
+        },
+        {
+          "id": "NET-OOB1",
+          "tier": "OOB",
+          "reason": "Add user to administrators group (T1136.001)"
+        },
+        {
+          "id": "NET-OOB2",
+          "tier": "OOB",
+          "reason": "Create user account (T1136.001)"
+        },
+        {
+          "id": "NET-SUS1",
+          "tier": "SUS",
+          "reason": "Stop security/backup service (T1489)"
+        },
+        {
+          "id": "NET-SUS2",
+          "tier": "SUS",
+          "reason": "Net share \u2014 recon indicator"
+        },
+        {
+          "id": "NET-BN1",
+          "tier": "BN",
+          "reason": "Standard net operation"
+        }
+      ]
+    },
+    {
+      "binary": "netsh.exe",
+      "attack_techniques": [
+        "T1562.004",
+        "T1090.001"
+      ],
+      "detections": [
+        {
+          "id": "NS-CAC1",
+          "tier": "CAC",
+          "reason": "Firewall state modified by untrusted parent"
+        },
+        {
+          "id": "NS-OOB1",
+          "tier": "OOB",
+          "reason": "Firewall profile disable"
+        },
+        {
+          "id": "NS-OOB2",
+          "tier": "OOB",
+          "reason": "Port proxy \u2014 tunneling"
+        },
+        {
+          "id": "NS-SUS1",
+          "tier": "SUS",
+          "reason": "Firewall allow rule"
+        },
+        {
+          "id": "NS-BN1",
+          "tier": "BN",
+          "reason": "Standard network config"
+        }
+      ]
+    },
+    {
+      "binary": "odbcconf.exe",
+      "attack_techniques": [
+        "T1218.008"
+      ],
+      "detections": [
+        {
+          "id": "ODB-OOB1",
+          "tier": "OOB",
+          "reason": "Staged DLL via ODBC REGSVR"
+        },
+        {
+          "id": "ODB-SUS1",
+          "tier": "SUS",
+          "reason": "ODBC configuration utility invoked (odbcconf.exe)"
+        }
+      ]
+    },
+    {
+      "binary": "powershell.exe",
+      "attack_techniques": [
+        "T1059.001",
+        "T1105",
+        "T1003.001",
+        "T1055"
+      ],
+      "detections": [
+        {
+          "id": "P-CAC1",
+          "tier": "CAC",
+          "reason": "Credential access via process handle to LSASS"
+        },
+        {
+          "id": "P-OOB1",
+          "tier": "OOB",
+          "reason": "Cross-process handle from PowerShell"
+        },
+        {
+          "id": "P-OOB2",
+          "tier": "OOB",
+          "reason": "Behavioral convergence: 2+ of {network, exec output, LOLBin child}"
+        },
+        {
+          "id": "P-OOB3",
+          "tier": "OOB",
+          "reason": "Evasion indicators with behavioral signal convergence"
+        },
+        {
+          "id": "P-OOB4",
+          "tier": "OOB",
+          "reason": "Download cradle with payload delivery activity"
+        },
+        {
+          "id": "P-OOB5",
+          "tier": "OOB",
+          "reason": "Add-Type compilation + executable drop"
+        },
+        {
+          "id": "P-SUS1",
+          "tier": "SUS",
+          "reason": "External network connection"
+        },
+        {
+          "id": "P-SUS2",
+          "tier": "SUS",
+          "reason": "Executable file output"
+        },
+        {
+          "id": "P-SUS3",
+          "tier": "SUS",
+          "reason": "Multiple evasion indicators (-NoProfile, -Hidden, etc.)"
+        },
+        {
+          "id": "P-SUS4",
+          "tier": "SUS",
+          "reason": "Encoded command"
+        },
+        {
+          "id": "P-SUS5",
+          "tier": "SUS",
+          "reason": "Download cradle in command line"
+        },
+        {
+          "id": "P-SUS6",
+          "tier": "SUS",
+          "reason": "Add-Type / P/Invoke"
+        },
+        {
+          "id": "P-BN1",
+          "tier": "BN",
+          "reason": "Within PowerShell envelope"
+        }
+      ]
+    },
+    {
+      "binary": "reg.exe",
+      "attack_techniques": [
+        "T1112",
+        "T1003.002",
+        "T1547.001",
+        "T1562.001"
+      ],
+      "detections": [
+        {
+          "id": "REG-OOB1",
+          "tier": "OOB",
+          "reason": "Credential hive save"
+        },
+        {
+          "id": "REG-OOB2",
+          "tier": "OOB",
+          "reason": "Persistence registry key from untrusted parent"
+        },
+        {
+          "id": "REG-OOB3",
+          "tier": "OOB",
+          "reason": "Defense policy + shadow deletion"
+        },
+        {
+          "id": "REG-SUS1",
+          "tier": "SUS",
+          "reason": "Add to persistence keys"
+        },
+        {
+          "id": "REG-SUS2",
+          "tier": "SUS",
+          "reason": "Modify security policy"
+        },
+        {
+          "id": "REG-SUS3",
+          "tier": "SUS",
+          "reason": "Export to ADS"
+        },
+        {
+          "id": "REG-SUS4",
+          "tier": "SUS",
+          "reason": "Load/unload hive"
+        },
+        {
+          "id": "REG-BN1",
+          "tier": "BN",
+          "reason": "Standard registry operation"
+        }
+      ]
+    },
+    {
+      "binary": "regasm.exe",
+      "attack_techniques": [
+        "T1218.009"
+      ],
+      "detections": [
+        {
+          "id": "RA-OOB1",
+          "tier": "OOB",
+          "reason": "Staged assembly + exec output"
+        },
+        {
+          "id": "RA-SUS1",
+          "tier": "SUS",
+          "reason": "Assembly from staging"
+        },
+        {
+          "id": "RA-BN1",
+          "tier": "BN",
+          "reason": "Standard COM registration"
+        }
+      ]
+    },
+    {
+      "binary": "regsvcs.exe",
+      "attack_techniques": [
+        "T1218.009"
+      ],
+      "detections": [
+        {
+          "id": "RS-OOB1",
+          "tier": "OOB",
+          "reason": "Staged assembly from untrusted parent"
+        },
+        {
+          "id": "RS-SUS1",
+          "tier": "SUS",
+          "reason": "Assembly from staging"
+        },
+        {
+          "id": "RS-BN1",
+          "tier": "BN",
+          "reason": "Standard COM+ registration"
+        }
+      ]
+    },
+    {
+      "binary": "regsvr32.exe",
+      "attack_techniques": [
+        "T1218.010"
+      ],
+      "detections": [
+        {
+          "id": "RSV-CAC1",
+          "tier": "CAC",
+          "reason": "Signed-binary proxy execution with chain propagation"
+        },
+        {
+          "id": "RSV-OOB1",
+          "tier": "OOB",
+          "reason": "scrobj.dll \u2014 Squiblydoo"
+        },
+        {
+          "id": "RSV-OOB2",
+          "tier": "OOB",
+          "reason": "Remote SCT"
+        },
+        {
+          "id": "RSV-OOB3",
+          "tier": "OOB",
+          "reason": "User-path DLL + exec output"
+        },
+        {
+          "id": "RSV-OOB4",
+          "tier": "OOB",
+          "reason": "User-path DLL + child"
+        },
+        {
+          "id": "RSV-SUS1",
+          "tier": "SUS",
+          "reason": "DLL from user-writable path"
+        },
+        {
+          "id": "RSV-BN1",
+          "tier": "BN",
+          "reason": "System DLL registration"
+        }
+      ]
+    },
+    {
+      "binary": "rundll32.exe",
+      "attack_techniques": [
+        "T1218.011",
+        "T1003.001",
+        "T1564.004"
+      ],
+      "detections": [
+        {
+          "id": "R-CAC1",
+          "tier": "CAC",
+          "reason": "Signed-binary proxy execution with chain propagation"
+        },
+        {
+          "id": "R-OOB1",
+          "tier": "OOB",
+          "reason": "Script protocol in rundll32 command line"
+        },
+        {
+          "id": "R-OOB2",
+          "tier": "OOB",
+          "reason": "comsvcs MiniDump \u2014 LSASS dump"
+        },
+        {
+          "id": "R-OOB3",
+          "tier": "OOB",
+          "reason": "setupapi InstallHinfSection \u2014 INF proxy"
+        },
+        {
+          "id": "R-OOB4",
+          "tier": "OOB",
+          "reason": "Empty command line with LOLBin child spawn"
+        },
+        {
+          "id": "R-OOB5",
+          "tier": "OOB",
+          "reason": "User-path DLL + exec output"
+        },
+        {
+          "id": "R-OOB6",
+          "tier": "OOB",
+          "reason": "User-path DLL + LOLBin child + behavioral convergence"
+        },
+        {
+          "id": "R-SUS1",
+          "tier": "SUS",
+          "reason": "User-path DLL with LOLBin child (single-signal pair)"
+        },
+        {
+          "id": "R-SUS2",
+          "tier": "SUS",
+          "reason": "Empty command line \u2014 possible injection host"
+        },
+        {
+          "id": "R-SUS3",
+          "tier": "SUS",
+          "reason": "davclnt \u2014 WebDAV fetch"
+        },
+        {
+          "id": "R-SUS4",
+          "tier": "SUS",
+          "reason": "DLL from user-writable path"
+        },
+        {
+          "id": "R-SUS5",
+          "tier": "SUS",
+          "reason": "LOLBin child spawned"
+        },
+        {
+          "id": "R-SUS6",
+          "tier": "SUS",
+          "reason": "Executable output"
+        },
+        {
+          "id": "R-BN1",
+          "tier": "BN",
+          "reason": "System DLL + known export"
+        }
+      ]
+    },
+    {
+      "binary": "sc.exe",
+      "attack_techniques": [
+        "T1543.003",
+        "T1489",
+        "T1562.001"
+      ],
+      "detections": [
+        {
+          "id": "SC-OOB1",
+          "tier": "OOB",
+          "reason": "Service stop with subsequent disable"
+        },
+        {
+          "id": "SC-OOB2",
+          "tier": "OOB",
+          "reason": "Disable security service"
+        },
+        {
+          "id": "SC-OOB3",
+          "tier": "OOB",
+          "reason": "Delete security service"
+        },
+        {
+          "id": "SC-SUS1",
+          "tier": "SUS",
+          "reason": "Service create with staging binPath"
+        },
+        {
+          "id": "SC-SUS2",
+          "tier": "SUS",
+          "reason": "Stop security/backup service"
+        },
+        {
+          "id": "SC-SUS3",
+          "tier": "SUS",
+          "reason": "Service creation"
+        },
+        {
+          "id": "SC-BN1",
+          "tier": "BN",
+          "reason": "Standard service management"
+        }
+      ]
+    },
+    {
+      "binary": "schtasks.exe",
+      "attack_techniques": [
+        "T1053.005"
+      ],
+      "detections": [
+        {
+          "id": "ST-OOB1",
+          "tier": "OOB",
+          "reason": "Remote task creation"
+        },
+        {
+          "id": "ST-OOB2",
+          "tier": "OOB",
+          "reason": "LOLBin in task command from untrusted parent"
+        },
+        {
+          "id": "ST-SUS1",
+          "tier": "SUS",
+          "reason": "Scheduled task /tr LOLBin"
+        },
+        {
+          "id": "ST-SUS2",
+          "tier": "SUS",
+          "reason": "Task /tr from staging"
+        },
+        {
+          "id": "ST-BN1",
+          "tier": "BN",
+          "reason": "Standard task management"
+        }
+      ]
+    },
+    {
+      "binary": "vbc.exe",
+      "attack_techniques": [
+        "T1127.001"
+      ],
+      "detections": [
+        {
+          "id": "VBC-OOB1",
+          "tier": "OOB",
+          "reason": "Non-build parent + exec output"
+        },
+        {
+          "id": "VBC-SUS1",
+          "tier": "SUS",
+          "reason": "VBC from non-build parent"
+        },
+        {
+          "id": "VBC-BN1",
+          "tier": "BN",
+          "reason": "Standard compilation"
+        }
+      ]
+    },
+    {
+      "binary": "vssadmin.exe",
+      "attack_techniques": [
+        "T1490"
+      ],
+      "detections": [
+        {
+          "id": "VS-CAC1",
+          "tier": "CAC",
+          "reason": "Shadow deletion with concurrent defense impairment"
+        },
+        {
+          "id": "VS-OOB1",
+          "tier": "OOB",
+          "reason": "Shadow copy deletion (T1490)"
+        },
+        {
+          "id": "VS-OOB2",
+          "tier": "OOB",
+          "reason": "Resize shadowstorage to minimum \u2014 force deletion"
+        },
+        {
+          "id": "VS-BN1",
+          "tier": "BN",
+          "reason": "Standard VSS admin operation"
+        }
+      ]
+    },
+    {
+      "binary": "wmic.exe",
+      "attack_techniques": [
+        "T1047",
+        "T1220",
+        "T1490"
+      ],
+      "detections": [
+        {
+          "id": "W-CAC1",
+          "tier": "CAC",
+          "reason": "WMI-launched execution chain with propagation"
+        },
+        {
+          "id": "W-OOB1",
+          "tier": "OOB",
+          "reason": "Non-standard XSL \u2014 Squiblytwo"
+        },
+        {
+          "id": "W-OOB2",
+          "tier": "OOB",
+          "reason": "Remote WMI + process create"
+        },
+        {
+          "id": "W-OOB3",
+          "tier": "OOB",
+          "reason": "WMI process create targeting LOLBin"
+        },
+        {
+          "id": "W-OOB4",
+          "tier": "OOB",
+          "reason": "Shadow deletion with defense policy modification"
+        },
+        {
+          "id": "W-SUS1",
+          "tier": "SUS",
+          "reason": "WMI process call create"
+        },
+        {
+          "id": "W-SUS2",
+          "tier": "SUS",
+          "reason": "Remote /node:"
+        },
+        {
+          "id": "W-SUS3",
+          "tier": "SUS",
+          "reason": "Shadow copy delete"
+        },
+        {
+          "id": "W-BN1",
+          "tier": "BN",
+          "reason": "Standard WMI query"
+        }
+      ]
+    },
+    {
+      "binary": "wscript.exe",
+      "attack_techniques": [
+        "T1059.005",
+        "T1059.007"
+      ],
+      "detections": [
+        {
+          "id": "WS-OOB1",
+          "tier": "OOB",
+          "reason": "Staging script + LOLBin child"
+        },
+        {
+          "id": "WS-OOB2",
+          "tier": "OOB",
+          "reason": "Engine override + child"
+        },
+        {
+          "id": "WS-SUS1",
+          "tier": "SUS",
+          "reason": "Script from staging path"
+        },
+        {
+          "id": "WS-SUS2",
+          "tier": "SUS",
+          "reason": "//e: engine override"
+        },
+        {
+          "id": "WS-SUS3",
+          "tier": "SUS",
+          "reason": "LOLBin child"
+        },
+        {
+          "id": "WS-BN1",
+          "tier": "BN",
+          "reason": "Standard script execution"
+        }
+      ]
+    }
+  ]
+}
